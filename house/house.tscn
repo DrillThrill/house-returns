@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://bksbn6w1f8lua"]
+
+[ext_resource type="Script" uid="uid://t8f0ju8eqc4q" path="res://house/house.gd" id="1_05tlr"]
+[ext_resource type="Texture2D" uid="uid://ccb1bw5kfp4wx" path="res://house/house-debug.png" id="1_g0npy"]
+[ext_resource type="VideoStream" uid="uid://ba1nhgi2tlqf1" path="res://main-menu/untitled.ogv" id="3_t6m4b"]
+[ext_resource type="AudioStream" uid="uid://dhx6cnkowgri0" path="res://house/taunt.mp3" id="4_nxes2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0npy"]
+size = Vector2(198, 188)
+
+[sub_resource type="Gradient" id="Gradient_g0npy"]
+offsets = PackedFloat32Array(0, 0.9875)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_05tlr"]
+gradient = SubResource("Gradient_g0npy")
+fill = 1
+fill_from = Vector2(0.4923077, 0.43589744)
+fill_to = Vector2(0.8854701, 0.13504274)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_t6m4b"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6m4b"]
+size = Vector2(218, 210)
+
+[node name="House" type="CharacterBody2D" groups=["house"]]
+collision_layer = 3
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_05tlr")
+
+[node name="HouseDebug" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.6213918, 0.6213918)
+texture = ExtResource("1_g0npy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_g0npy")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1, 6)
+color = Color(1, 0, 0, 1)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_05tlr")
+texture_scale = 14.55
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_t6m4b")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+zoom = Vector2(1.1, 1.1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 10
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -644.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5199323, 1.5199323)
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1276, 720)
+render_target_update_mode = 4
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+unique_name_in_owner = true
+offset_right = 1276.0
+offset_bottom = 720.0
+stream = ExtResource("3_t6m4b")
+
+[node name="KillArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillArea"]
+shape = SubResource("RectangleShape2D_t6m4b")
+
+[node name="Taunt" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_nxes2")
+volume_db = 12.0
+
+[connection signal="body_entered" from="KillArea" to="." method="_on_kill_area_body_entered"]

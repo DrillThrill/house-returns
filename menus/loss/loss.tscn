@@ -1,0 +1,92 @@
+[gd_scene load_steps=9 format=3 uid="uid://t6mhkdjvffft"]
+
+[ext_resource type="FontFile" uid="uid://4yihayd2uggs" path="res://fonts/cinzel.ttf" id="1_e5d20"]
+[ext_resource type="AudioStream" uid="uid://bkr3cyjrqa0qa" path="res://menus/loss/loss.ogg" id="2_2v17l"]
+[ext_resource type="Texture2D" uid="uid://t45y8f2kict8" path="res://menus/loss/death.PNG" id="3_j40r0"]
+[ext_resource type="AudioStream" uid="uid://12apvbdpsxwq" path="res://menus/loss/explosion.mp3" id="4_stoe2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2v17l"]
+font = ExtResource("1_e5d20")
+font_size = 171
+
+[sub_resource type="Animation" id="Animation_2pdnb"]
+resource_name = "init"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xepxm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k4bkn"]
+_data = {
+&"RESET": SubResource("Animation_xepxm"),
+&"init": SubResource("Animation_2pdnb")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 290.00003
+offset_right = 1519.0
+offset_bottom = 521.0
+scale = Vector2(1.225122, 0.53539664)
+text = "you lose lol"
+label_settings = SubResource("LabelSettings_2v17l")
+
+[node name="Loss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_2v17l")
+volume_db = -10.0
+autoplay = true
+
+[node name="Death" type="Sprite2D" parent="."]
+position = Vector2(1305, 706)
+scale = Vector2(1.5117888, 0.774568)
+texture = ExtResource("3_j40r0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_k4bkn")
+}
+autoplay = "init"
+
+[node name="Explosion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_stoe2")
+volume_db = 2.0
+autoplay = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -108.0
+offset_top = -98.0
+offset_right = 2056.0
+offset_bottom = 1164.0

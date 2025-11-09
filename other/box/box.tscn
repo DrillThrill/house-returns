@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://cme5ee5vu5a83"]
+
+[ext_resource type="Texture2D" uid="uid://c0xaxojyc55y0" path="res://other/box/crate.png" id="1_8xjnh"]
+[ext_resource type="Script" uid="uid://5i4xaf1lcoxc" path="res://other/box/box.gd" id="1_m68xf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m68xf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xjnh"]
+size = Vector2(117, 117)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_m68xf"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_m68xf"]
+polygon = PackedVector2Array(-61, -61, 57, -61, 57, 58, -61, 57)
+
+[node name="Box" type="RigidBody2D"]
+collision_layer = 3
+collision_mask = 3
+gravity_scale = 0.0
+script = ExtResource("1_m68xf")
+
+[node name="Crate" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_m68xf")
+scale = Vector2(0.78411853, 0.78411853)
+texture = ExtResource("1_8xjnh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -1.5)
+shape = SubResource("RectangleShape2D_8xjnh")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_m68xf")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_m68xf")

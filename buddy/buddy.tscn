@@ -1,0 +1,136 @@
+[gd_scene load_steps=15 format=3 uid="uid://d4aux2uctqhtn"]
+
+[ext_resource type="Script" uid="uid://cyui3ptvlhlg7" path="res://buddy/buddy.gd" id="1_dbxkf"]
+[ext_resource type="Texture2D" uid="uid://c8s5xuryh1lw8" path="res://buddy/budy-base.png" id="2_ouv65"]
+[ext_resource type="Texture2D" uid="uid://scbkess7f3w5" path="res://buddy/buddy-eyes.png" id="3_wg416"]
+[ext_resource type="Shader" uid="uid://desmtputnuf61" path="res://shaders/pixelate.gdshader" id="4_82enf"]
+[ext_resource type="Texture2D" uid="uid://c43gi0xyl0opc" path="res://buddy/buddy-light.png" id="5_esr34"]
+[ext_resource type="FontFile" uid="uid://4yihayd2uggs" path="res://fonts/cinzel.ttf" id="6_15qgf"]
+[ext_resource type="AudioStream" uid="uid://djt8fj4ja80fn" path="res://house/warning.mp3" id="7_2qrhb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wg416"]
+radius = 38.63936
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_82enf"]
+shader = ExtResource("4_82enf")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.0400000019
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.0
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 10.530000500175
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.0
+shader_parameter/noise_opacity = 0.10000000475
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.01000004797499998
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 1.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
+[sub_resource type="Gradient" id="Gradient_esr34"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_15qgf"]
+gradient = SubResource("Gradient_esr34")
+fill = 1
+fill_from = Vector2(0.50427353, 0.48290598)
+fill_to = Vector2(0.85897434, 0.17521368)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_15qgf"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_2qrhb"]
+font = ExtResource("6_15qgf")
+font_size = 25
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_15qgf"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:color")
+properties/1/spawn = true
+properties/1/replication_mode = 0
+properties/2/path = NodePath(".:player_name")
+properties/2/spawn = true
+properties/2/replication_mode = 0
+properties/3/path = NodePath("Light:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("BudyBase/BuddyEyes:position")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="Buddy" type="CharacterBody2D" groups=["buddy"]]
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_dbxkf")
+
+[node name="BudyBase" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_ouv65")
+
+[node name="BuddyEyes" type="Sprite2D" parent="BudyBase"]
+unique_name_in_owner = true
+texture = ExtResource("3_wg416")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wg416")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+zoom = Vector2(0.8, 0.8)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+z_index = 2
+material = SubResource("ShaderMaterial_82enf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Light" type="PointLight2D" parent="."]
+unique_name_in_owner = true
+blend_mode = 2
+shadow_enabled = true
+texture = ExtResource("5_esr34")
+offset = Vector2(-450, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = 5
+position = Vector2(-1, 1)
+energy = 0.5
+blend_mode = 2
+texture = SubResource("GradientTexture2D_15qgf")
+texture_scale = 7.65
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_15qgf")
+offset_left = -145.0
+offset_top = -78.0
+offset_right = 137.0
+offset_bottom = -33.0
+text = "Buddy Name"
+label_settings = SubResource("LabelSettings_2qrhb")
+horizontal_alignment = 1
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+unique_name_in_owner = true
+replication_config = SubResource("SceneReplicationConfig_15qgf")
+
+[node name="Warning" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("7_2qrhb")
+volume_db = 5.0
