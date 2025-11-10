@@ -34,6 +34,9 @@ func _on_steam_lobby_created(connect_status: int, lobby_id: int, data: Dictionar
 	
 	var peer : MultiplayerPeer = SteamMultiplayerPeer.new()
 	peer.create_host(0)
+	peer.peer_connected.connect(_host_client_connected)
+	peer.peer_disconnected.connect(_host_client_disconnected)
+	
 	multiplayer.multiplayer_peer = peer
 
 func create_client(data: Dictionary) -> void:
@@ -58,6 +61,7 @@ func _on_lobby_joined(lobby: int, _permissions: int, _locked: bool, _response: i
 # CONNECTED -> CLIENT REQUEST DATA -> HOST DATA RECIEVED -> ALL CONNECTIONS UPDATED
 
 func _host_client_connected(id: int) -> void:
+	await Global.delay(2.5)
 	_client_request_data.rpc_id(id)
 	
 func _host_client_disconnected(id: int) -> void:
