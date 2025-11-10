@@ -3,9 +3,7 @@ extends Node
 signal connections_updated()
 
 var connected_players: Dictionary[int, Dictionary] = {}
-
 var client_data: Dictionary = {}
-
 var use_steam: bool = true
 
 func create_host(data: Dictionary) -> void:
@@ -44,6 +42,18 @@ func create_client(data: Dictionary) -> void:
 		var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 		var _error: Error = peer.create_client("127.0.0.1", 8000)
 		multiplayer.multiplayer_peer = peer
+
+func join_lobby(lobby_id: int, data: Dictionary) -> void:
+	client_data = data
+	Steam.lobby_joined.connect(_on_lobby_joined, CONNECT_ONE_SHOT)
+	Steam.joinLobby(lobby_id)
+
+func _on_lobby_joined(lobby: int, _permissions: int, _locked: bool, _response: int) -> void:
+	var host_id: int = Steam.getLobbyOwner(lobby)
+	
+	var peer: SteamMultiplayerPeer = SteamMultiplayerPeer.new()
+	peer.create_client(host_id, 0)
+	multiplayer.multiplayer_peer = peer
 
 # CONNECTED -> CLIENT REQUEST DATA -> HOST DATA RECIEVED -> ALL CONNECTIONS UPDATED
 

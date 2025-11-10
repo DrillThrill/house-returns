@@ -45,6 +45,7 @@ func _hide_setup() -> void:
 	%Join.visible = false
 
 func _on_connections_updated() -> void:
+	print('test')
 	_hide_setup()
 	
 	for child in %CardContainer.get_children():
@@ -71,7 +72,7 @@ func _on_lobby_match_list(lobby_ids: Array) -> void:
 	
 	for child in %LobbiesContainer.get_children():
 		child.queue_free()
-
+		
 	for lobby_id in lobby_ids:
 		var lobby_name: String = Steam.getLobbyData(lobby_id, "lobby_name")
 		
@@ -84,7 +85,9 @@ func _on_lobby_match_list(lobby_ids: Array) -> void:
 		%LobbiesContainer.add_child(button_instance)
 		
 func _on_lobby_button_pressed(lobby_id: int) -> void:
-	print(lobby_id)
+	Session.join_lobby(lobby_id, { "color": %ColorPicker.color, "name": %NameEdit.text })
+	_hide_setup()
+	await Global.delay(3.0)
 
 func _on_line_edit_text_changed(new_text: String) -> void:
 	%Host.disabled = new_text.is_empty()

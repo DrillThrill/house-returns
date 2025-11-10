@@ -1,8 +1,8 @@
 [gd_scene load_steps=19 format=4 uid="uid://yqsmuny1ukm1"]
 
 [ext_resource type="Script" uid="uid://cxipxbh0173sa" path="res://room-1.gd" id="1_st3e0"]
-[ext_resource type="Texture2D" uid="uid://drp2s3n4rdb4n" path="res://floor-tiles.png" id="1_w2tb2"]
-[ext_resource type="Texture2D" uid="uid://dy11vl86v2k5b" path="res://wall-tiles.png" id="2_24dxd"]
+[ext_resource type="Texture2D" uid="uid://bmkjvmenoir44" path="res://tilesets/floor-tiles.png" id="1_w2tb2"]
+[ext_resource type="Texture2D" uid="uid://bnxs451g6606s" path="res://tilesets/wall-tiles.png" id="2_24dxd"]
 [ext_resource type="AudioStream" uid="uid://cw2n7v4ojlsh4" path="res://house/entrance.ogg" id="2_yju5s"]
 [ext_resource type="AudioStream" uid="uid://bj5tvy8gb2doi" path="res://house/black-sun.ogg" id="4_r5tdj"]
 [ext_resource type="FontFile" uid="uid://oxnfmoic2k2l" path="res://fonts/digital.ttf" id="5_bkspa"]
@@ -285,24 +285,24 @@ spawn_path = NodePath("..")
 
 [node name="OneWayWall" parent="." instance=ExtResource("9_36phh")]
 z_index = -1
-position = Vector2(-215, 750)
+position = Vector2(-248, 750)
 scale = Vector2(1, 2.4208078)
 
 [node name="OneWayWall2" parent="." instance=ExtResource("9_36phh")]
 z_index = -1
-position = Vector2(364, 123)
+position = Vector2(364.00003, 119)
 rotation = 1.5707964
 scale = Vector2(1, 2.4208078)
 
 [node name="OneWayWall3" parent="." instance=ExtResource("9_36phh")]
 z_index = -1
-position = Vector2(1001, 723)
+position = Vector2(997, 723)
 rotation = 3.1415927
 scale = Vector2(1, 2.4208078)
 
 [node name="OneWayWall4" parent="." instance=ExtResource("9_36phh")]
 z_index = -1
-position = Vector2(370.99997, 1360)
+position = Vector2(370.99997, 1373)
 rotation = 4.712389
 scale = Vector2(1, 2.4208078)
 
