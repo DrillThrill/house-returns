@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://debxrqh5127bv"]
+[gd_scene load_steps=30 format=3 uid="uid://debxrqh5127bv"]
 
 [ext_resource type="FontFile" uid="uid://4yihayd2uggs" path="res://fonts/cinzel.ttf" id="1_gvk52"]
 [ext_resource type="Script" uid="uid://cjlqt1sdwf04v" path="res://main-menu/main-menu.gd" id="1_holw3"]
@@ -44,6 +44,10 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_kbr41"]
 gradient = SubResource("Gradient_iv07g")
+
+[sub_resource type="LabelSettings" id="LabelSettings_tb0yc"]
+font = ExtResource("1_gvk52")
+font_size = 91
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_42iot"]
 shader = ExtResource("7_42iot")
@@ -476,6 +480,17 @@ offset_top = -35.0
 offset_right = 799.0
 offset_bottom = 1202.0
 texture = SubResource("GradientTexture2D_kbr41")
+
+[node name="Connecting" type="Label" parent="PlayerList"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 91.0
+offset_top = 549.0
+offset_right = 755.0
+offset_bottom = 672.0
+text = "Connecting..."
+label_settings = SubResource("LabelSettings_tb0yc")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

@@ -45,7 +45,7 @@ func _hide_setup() -> void:
 	%Join.visible = false
 
 func _on_connections_updated() -> void:
-	print('test')
+	%Connecting.visible = false
 	_hide_setup()
 	
 	for child in %CardContainer.get_children():
@@ -85,6 +85,7 @@ func _on_lobby_match_list(lobby_ids: Array) -> void:
 		%LobbiesContainer.add_child(button_instance)
 		
 func _on_lobby_button_pressed(lobby_id: int) -> void:
+	%Connecting.visible = true
 	Session.join_lobby(lobby_id, { "color": %ColorPicker.color, "name": %NameEdit.text })
 	_hide_setup()
 	await Global.delay(3.0)
